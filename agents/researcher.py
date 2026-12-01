@@ -1,4 +1,4 @@
-from groq import Groq
+import os
 
 
 def researcher_agent(client, task, context):
@@ -11,7 +11,7 @@ def researcher_agent(client, task, context):
         context_text = "None"
 
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         messages=[
             {
                 "role": "system",

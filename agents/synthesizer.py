@@ -1,4 +1,4 @@
-from groq import Groq
+import os
 
 
 def synthesizer_agent(client, original_query, memory):
@@ -8,7 +8,7 @@ def synthesizer_agent(client, original_query, memory):
     context_text = "\n\n".join(parts)
 
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         messages=[
             {
                 "role": "system",

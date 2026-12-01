@@ -1,10 +1,10 @@
 import json
-from groq import Groq
+import os
 
 
 def planner_agent(client, user_query):
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         messages=[
             {
                 "role": "system",

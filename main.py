@@ -31,7 +31,7 @@ api_key = os.getenv("GROQ_API_KEY")
 if not api_key:
     raise SystemExit("Please set GROQ_API_KEY in your environment or in a .env file.")
 
-client = Groq(api_key=api_key)
+client = Groq(api_key=api_key, max_retries=5)
 
 def run(query):
     print("\n🔍 User Query:", query)
